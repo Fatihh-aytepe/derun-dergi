@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yazarlar — Derun Yönetim</title>
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-loading-lock" data-admin-lock>Yükleniyor…</div>
+
+    <div class="admin-shell" data-admin-shell style="display:none;">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">Derun Yönetim</div>
+            <nav class="admin-sidebar__nav">
+                <a href="index.html">Genel Bakış</a>
+                <a href="yazilar.html">Yazılar</a>
+                <a href="yazarlar.html" aria-current="page">Yazarlar</a>
+                <a href="arsiv.html">Dergi Arşivi</a>
+                <a href="site-ayarlari.html">Site Ayarları</a>
+            </nav>
+            <div class="admin-sidebar__user">
+                <div data-admin-email style="margin-bottom:0.75rem;"></div>
+                <a href="#" data-admin-logout style="color:#fff; text-decoration:underline;">Çıkış Yap</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h1>Yazarlar</h1>
+            <p class="admin-main__subtitle">Yazar ekle, düzenle, sil. Yeni bir köşe yazısı eklerken buradaki yazarlar
+                listeden seçilir.</p>
+
+            <div class="admin-card">
+                <h2 id="form-title">Yeni Yazar Ekle</h2>
+                <form id="author-form">
+                    <div class="admin-field">
+                        <label for="author-name">İsim Soyisim</label>
+                        <input type="text" id="author-name" required maxlength="120" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="author-role">Uzmanlık Alanı</label>
+                        <input type="text" id="author-role" maxlength="120" placeholder="Örn: Deneme & Eleştiri" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="author-bio">Kısa Biyografi</label>
+                        <textarea id="author-bio" maxlength="600"
+                            placeholder="Yazar detay sayfasında görünecek kısa tanıtım (opsiyonel)"></textarea>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="author-avatar">Profil Fotoğrafı</label>
+                        <input type="file" id="author-avatar" accept="image/jpeg,image/png,image/webp,image/gif" />
+                        <small>JPG, PNG, WEBP veya GIF — en fazla 5MB.</small>
+                        <img id="image-preview" alt=""
+                            style="display:none; margin-top:0.75rem; width:6rem; height:6rem; object-fit:cover; border-radius:999px; border:1px solid var(--border);" />
+                    </div>
+
+                    <div style="display:flex; gap:0.75rem; margin-top:1.75rem;">
+                        <button type="submit" class="admin-btn" id="author-submit-btn">Yazarı Kaydet</button>
+                        <button type="button" class="admin-btn admin-btn--ghost" id="cancel-edit-btn"
+                            style="display:none;">İptal</button>
+                    </div>
+
+                    <div class="admin-alert" id="form-alert"></div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Tüm Yazarlar</h2>
+                <div class="admin-list" id="authors-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin/init-authors.js"></script>
+</body>
+
+</html>

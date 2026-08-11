@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Derun — Eskimeyen Fikirlerin Yeni Cümleleri</title>
+    <meta name="description"
+        content="DERUN, edebiyat ve düşüncenin buluştuğu dijital dergi. Köşe yazıları, yazarlar ve dergi arşivi." />
+
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-icon.png" />
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-header__logo">
+                <span class="site-header__logo-main" data-site-title>Derun</span>
+                <span class="site-header__logo-tagline" data-site-tagline>Eskimeyen Fikirlerin Yeni Cümleleri</span>
+            </a>
+
+            <div class="site-header__nav-row">
+                <nav class="site-nav">
+                    <a href="index.html" aria-current="page">Anasayfa</a>
+                    <a href="kose-yazilari.html">Köşe Yazıları</a>
+                    <a href="yazarlar.html">Yazarlar</a>
+                    <a href="index.html#dergi-arsivi">Dergi Arşivi</a>
+                    <a href="index.html#hakkimizda">Hakkımızda</a>
+                </nav>
+
+                <button type="button" class="site-header__menu-btn" data-menu-toggle aria-label="Menüyü aç/kapat"
+                    aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+
+            <nav class="site-nav--mobile" data-mobile-nav>
+                <a href="index.html">Anasayfa</a>
+                <a href="kose-yazilari.html">Köşe Yazıları</a>
+                <a href="yazarlar.html">Yazarlar</a>
+                <a href="index.html#dergi-arsivi">Dergi Arşivi</a>
+                <a href="index.html#hakkimizda">Hakkımızda</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ================= HERO / KAPAK YAZISI ================= -->
+        <section id="anasayfa" class="hero container" data-hero>
+            <div class="skeleton" style="height:320px;"></div>
+        </section>
+
+        <!-- ================= KÖŞE YAZILARI (carousel) ================= -->
+        <section id="kose-yazilari" class="container">
+            <div class="section-heading">
+                <span class="section-heading__eyebrow">Güncel</span>
+                <h2 class="section-heading__title">Köşe Yazıları</h2>
+                <span class="section-heading__rule"></span>
+            </div>
+
+            <div class="carousel carousel--posts" data-posts-carousel style="margin-top: 3rem;">
+                <div class="carousel__viewport">
+                    <div class="carousel__track">
+                        <div class="skeleton" style="height:220px; flex:1;"></div>
+                    </div>
+                </div>
+                <div class="carousel__controls">
+                    <button type="button" class="carousel__arrow" data-carousel="prev"
+                        aria-label="Önceki yazılar">‹</button>
+                    <div class="carousel__dots"></div>
+                    <button type="button" class="carousel__arrow" data-carousel="next"
+                        aria-label="Sonraki yazılar">›</button>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2.5rem;">
+                <a href="kose-yazilari.html" class="btn-outline">Tüm Yazıları Gör</a>
+            </div>
+        </section>
+
+        <!-- ================= YAZARLAR (carousel) ================= -->
+        <section id="yazarlar" style="background: rgba(244,238,245,0.4); padding: 5rem 0; margin-top: 5rem;">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-heading__eyebrow">Kalemler</span>
+                    <h2 class="section-heading__title">Yazarlar</h2>
+                    <span class="section-heading__rule"></span>
+                </div>
+
+                <div class="carousel carousel--authors" data-authors-carousel style="margin-top: 3rem;">
+                    <div class="carousel__viewport">
+                        <div class="carousel__track">
+                            <div class="skeleton" style="height:180px; flex:1;"></div>
+                        </div>
+                    </div>
+                    <div class="carousel__controls">
+                        <button type="button" class="carousel__arrow" data-carousel="prev"
+                            aria-label="Önceki yazarlar">‹</button>
+                        <div class="carousel__dots"></div>
+                        <button type="button" class="carousel__arrow" data-carousel="next"
+                            aria-label="Sonraki yazarlar">›</button>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin-top:2.5rem;">
+                    <a href="yazarlar.html" class="btn-outline">Tüm Yazarları Gör</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DERGİ ARŞİVİ ================= -->
+        <section id="dergi-arsivi" class="archive-section container">
+            <div class="section-heading">
+                <span class="section-heading__eyebrow">Geçmiş Sayılar</span>
+                <h2 class="section-heading__title">Dergi Arşivi</h2>
+                <span class="section-heading__rule"></span>
+            </div>
+
+            <div class="archive-grid" data-archive-grid>
+                <div class="skeleton" style="height:260px;"></div>
+                <div class="skeleton" style="height:260px;"></div>
+                <div class="skeleton" style="height:260px;"></div>
+                <div class="skeleton" style="height:260px;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER / HAKKIMIZDA ================= -->
+    <footer id="hakkimizda" class="site-footer">
+        <div class="container site-footer__inner">
+            <div>
+                <span class="site-footer__brand-name" data-site-title>Derun</span>
+                <span class="site-footer__brand-tagline" data-site-tagline>Eskimeyen Fikirlerin Yeni Cümleleri</span>
+                <p class="site-footer__about" data-site-about>
+                    Edebiyat, düşünce ve sanatın buluştuğu bağımsız dijital dergi.
+                </p>
+            </div>
+
+            <div>
+                <h3>Bağlantılar</h3>
+                <div class="site-footer__links">
+                    <a href="index.html">Anasayfa</a>
+                    <a href="kose-yazilari.html">Köşe Yazıları</a>
+                    <a href="yazarlar.html">Yazarlar</a>
+                    <a href="index.html#dergi-arsivi">Dergi Arşivi</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>İletişim</h3>
+                <p style="margin-top:1.25rem; color: rgba(45,45,45,0.7);">
+                    Sorularınız için bize ulaşabilirsiniz.
+                </p>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom container">
+            © <span id="footer-year"></span> <span data-site-title>Derun</span> Dergi — Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <script src="js/footer-year.js"></script>
+    <script type="module" src="js/render-home.js"></script>
+</body>
+
+</html>

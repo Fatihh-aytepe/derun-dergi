@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site Ayarları — Derun Yönetim</title>
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-loading-lock" data-admin-lock>Yükleniyor…</div>
+
+    <div class="admin-shell" data-admin-shell style="display:none;">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">Derun Yönetim</div>
+            <nav class="admin-sidebar__nav">
+                <a href="index.html">Genel Bakış</a>
+                <a href="yazilar.html">Yazılar</a>
+                <a href="yazarlar.html">Yazarlar</a>
+                <a href="arsiv.html">Dergi Arşivi</a>
+                <a href="site-ayarlari.html" aria-current="page">Site Ayarları</a>
+            </nav>
+            <div class="admin-sidebar__user">
+                <div data-admin-email style="margin-bottom:0.75rem;"></div>
+                <a href="#" data-admin-logout style="color:#fff; text-decoration:underline;">Çıkış Yap</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h1>Site Ayarları</h1>
+            <p class="admin-main__subtitle">Sitenin başlığı, sloganı ve "Hakkımızda" metni buradan yönetilir.
+                Değişiklikler tüm sayfalara anında yansır.</p>
+
+            <div class="admin-card">
+                <form id="config-form">
+                    <div class="admin-field">
+                        <label for="config-title">Site Başlığı</label>
+                        <input type="text" id="config-title" required maxlength="60" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="config-tagline">Slogan</label>
+                        <input type="text" id="config-tagline" maxlength="120" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="config-about">Hakkımızda Metni</label>
+                        <textarea id="config-about" maxlength="1000" style="min-height: 10rem;"></textarea>
+                        <small>Sayfa altındaki footer bölümünde görünür.</small>
+                    </div>
+
+                    <button type="submit" class="admin-btn" id="config-submit-btn" style="margin-top: 1.5rem;">Ayarları
+                        Kaydet</button>
+
+                    <div class="admin-alert" id="form-alert"></div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin/init-site-config.js"></script>
+</body>
+
+</html>

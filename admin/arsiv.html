@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dergi Arşivi — Derun Yönetim</title>
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-loading-lock" data-admin-lock>Yükleniyor…</div>
+
+    <div class="admin-shell" data-admin-shell style="display:none;">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">Derun Yönetim</div>
+            <nav class="admin-sidebar__nav">
+                <a href="index.html">Genel Bakış</a>
+                <a href="yazilar.html">Yazılar</a>
+                <a href="yazarlar.html">Yazarlar</a>
+                <a href="arsiv.html" aria-current="page">Dergi Arşivi</a>
+                <a href="site-ayarlari.html">Site Ayarları</a>
+            </nav>
+            <div class="admin-sidebar__user">
+                <div data-admin-email style="margin-bottom:0.75rem;"></div>
+                <a href="#" data-admin-logout style="color:#fff; text-decoration:underline;">Çıkış Yap</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h1>Dergi Arşivi</h1>
+            <p class="admin-main__subtitle">Yeni dergi sayısı ekle: kapak görseli yükle, fliphtml5'te paylaştığın online
+                dergi linkini gir.</p>
+
+            <div class="admin-card">
+                <h2 id="form-title">Yeni Sayı Ekle</h2>
+                <form id="issue-form">
+                    <div class="admin-field">
+                        <label for="issue-title-input">Sayı Adı</label>
+                        <input type="text" id="issue-title-input" required maxlength="120" placeholder="Örn: Sayı 05" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="issue-url">Online Dergi Linki (fliphtml5)</label>
+                        <input type="url" id="issue-url" required placeholder="https://fliphtml5.com/..." />
+                        <small>Kapak görseline tıklayınca ziyaretçi bu linke, yeni sekmede yönlendirilir.</small>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="issue-cover">Kapak Görseli</label>
+                        <input type="file" id="issue-cover" accept="image/jpeg,image/png,image/webp,image/gif" />
+                        <small>JPG, PNG, WEBP veya GIF — en fazla 5MB.</small>
+                        <img id="image-preview" alt=""
+                            style="display:none; margin-top:0.75rem; max-width:10rem; aspect-ratio:3/4; object-fit:cover; border-radius:8px; border:1px solid var(--border);" />
+                    </div>
+
+                    <div style="display:flex; gap:0.75rem; margin-top:1.75rem;">
+                        <button type="submit" class="admin-btn" id="issue-submit-btn">Sayıyı Kaydet</button>
+                        <button type="button" class="admin-btn admin-btn--ghost" id="cancel-edit-btn"
+                            style="display:none;">İptal</button>
+                    </div>
+
+                    <div class="admin-alert" id="form-alert"></div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Tüm Sayılar</h2>
+                <div class="admin-list" id="issues-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin/init-issues.js"></script>
+</body>
+
+</html>

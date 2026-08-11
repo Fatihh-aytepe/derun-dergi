@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yazılar — Derun Yönetim</title>
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-loading-lock" data-admin-lock>Yükleniyor…</div>
+
+    <div class="admin-shell" data-admin-shell style="display:none;">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">Derun Yönetim</div>
+            <nav class="admin-sidebar__nav">
+                <a href="index.html">Genel Bakış</a>
+                <a href="yazilar.html" aria-current="page">Yazılar</a>
+                <a href="yazarlar.html">Yazarlar</a>
+                <a href="arsiv.html">Dergi Arşivi</a>
+                <a href="site-ayarlari.html">Site Ayarları</a>
+            </nav>
+            <div class="admin-sidebar__user">
+                <div data-admin-email style="margin-bottom:0.75rem;"></div>
+                <a href="#" data-admin-logout style="color:#fff; text-decoration:underline;">Çıkış Yap</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h1>Yazılar</h1>
+            <p class="admin-main__subtitle">Köşe yazısı ekle, düzenle, sil. ★ ikonuna basarak bir yazıyı kapak yazısı
+                yapabilirsin.</p>
+
+            <div class="admin-card">
+                <h2 id="form-title">Yeni Yazı Ekle</h2>
+                <form id="post-form">
+                    <div class="admin-field">
+                        <label for="post-title-input">Başlık</label>
+                        <input type="text" id="post-title-input" required maxlength="200" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="post-author">Yazar</label>
+                        <select id="post-author" required></select>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="post-excerpt">Kısa Özet</label>
+                        <textarea id="post-excerpt" maxlength="400"
+                            placeholder="Kartlarda görünecek kısa özet (opsiyonel, boş bırakırsan içerikten otomatik kısaltılır)"></textarea>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="post-content">İçerik</label>
+                        <textarea id="post-content" required style="min-height: 12rem;"></textarea>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="post-image">Kapak Görseli</label>
+                        <input type="file" id="post-image" accept="image/jpeg,image/png,image/webp,image/gif" />
+                        <small>JPG, PNG, WEBP veya GIF — en fazla 5MB.</small>
+                        <img id="image-preview" alt=""
+                            style="display:none; margin-top:0.75rem; max-width:12rem; border-radius:8px; border:1px solid var(--border);" />
+                    </div>
+
+                    <div class="admin-field" style="flex-direction: row; align-items: center; gap: 0.6rem;">
+                        <input type="checkbox" id="post-featured" style="width:auto;" />
+                        <label for="post-featured" style="margin:0;">Bu yazıyı kapak yazısı yap</label>
+                    </div>
+
+                    <div style="display:flex; gap:0.75rem; margin-top:1.75rem;">
+                        <button type="submit" class="admin-btn" id="post-submit-btn">Yazıyı Kaydet</button>
+                        <button type="button" class="admin-btn admin-btn--ghost" id="cancel-edit-btn"
+                            style="display:none;">İptal</button>
+                    </div>
+
+                    <div class="admin-alert" id="form-alert"></div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Tüm Yazılar</h2>
+                <div class="admin-list" id="posts-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin/init-posts.js"></script>
+</body>
+
+</html>

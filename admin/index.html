@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yönetim Paneli — Derun</title>
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-loading-lock" data-admin-lock>Yükleniyor…</div>
+
+    <div class="admin-shell" data-admin-shell style="display:none;">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">Derun Yönetim</div>
+            <nav class="admin-sidebar__nav">
+                <a href="index.html" aria-current="page">Genel Bakış</a>
+                <a href="yazilar.html">Yazılar</a>
+                <a href="yazarlar.html">Yazarlar</a>
+                <a href="arsiv.html">Dergi Arşivi</a>
+                <a href="site-ayarlari.html">Site Ayarları</a>
+            </nav>
+            <div class="admin-sidebar__user">
+                <div data-admin-email style="margin-bottom:0.75rem;"></div>
+                <a href="#" data-admin-logout style="color:#fff; text-decoration:underline;">Çıkış Yap</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h1>Genel Bakış</h1>
+            <p class="admin-main__subtitle">Derun dergisini buradan yönetebilirsin.</p>
+
+            <div class="admin-card">
+                <h2>Hızlı Erişim</h2>
+                <div class="admin-list">
+                    <div class="admin-list-item">
+                        <div class="admin-list-item__body">
+                            <div class="admin-list-item__title">Yazılar</div>
+                            <div class="admin-list-item__meta">Köşe yazısı ekle, düzenle, sil — kapak yazısını seç</div>
+                        </div>
+                        <div class="admin-list-item__actions">
+                            <a href="yazilar.html" class="admin-btn">Aç</a>
+                        </div>
+                    </div>
+                    <div class="admin-list-item">
+                        <div class="admin-list-item__body">
+                            <div class="admin-list-item__title">Yazarlar</div>
+                            <div class="admin-list-item__meta">Yazar ekle, düzenle, sil</div>
+                        </div>
+                        <div class="admin-list-item__actions">
+                            <a href="yazarlar.html" class="admin-btn">Aç</a>
+                        </div>
+                    </div>
+                    <div class="admin-list-item">
+                        <div class="admin-list-item__body">
+                            <div class="admin-list-item__title">Dergi Arşivi</div>
+                            <div class="admin-list-item__meta">Sayı ekle, kapak görseli yükle, fliphtml5 linki gir</div>
+                        </div>
+                        <div class="admin-list-item__actions">
+                            <a href="arsiv.html" class="admin-btn">Aç</a>
+                        </div>
+                    </div>
+                    <div class="admin-list-item">
+                        <div class="admin-list-item__body">
+                            <div class="admin-list-item__title">Site Ayarları</div>
+                            <div class="admin-list-item__meta">Başlık, slogan, hakkımızda metni</div>
+                        </div>
+                        <div class="admin-list-item__actions">
+                            <a href="site-ayarlari.html" class="admin-btn">Aç</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin/init-dashboard.js"></script>
+</body>
+
+</html>
