@@ -56,8 +56,14 @@
                     </div>
 
                     <div class="admin-field">
-                        <label for="post-content">İçerik</label>
-                        <textarea id="post-content" required style="min-height: 12rem;"></textarea>
+                        <label for="post-content-editor">İçerik</label>
+                        <div class="richtext-toolbar" id="post-content-toolbar">
+                            <button type="button" data-cmd="bold" title="Kalın">B</button>
+                            <button type="button" data-cmd="italic" title="İtalik">I</button>
+                            <button type="button" data-cmd="underline" title="Altı Çizili">U</button>
+                        </div>
+                        <div id="post-content-editor" class="richtext-editor" contenteditable="true"
+                            style="min-height: 12rem;"></div>
                     </div>
 
                     <div class="admin-field">
@@ -90,6 +96,7 @@
         </main>
     </div>
 
+    <script src="../js/dompurify.min.js"></script>
     <script type="module" src="../js/admin/init-posts.js"></script>
 </body>
 

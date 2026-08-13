@@ -94,6 +94,68 @@ body.admin-body {
     font-size: 0.75rem;
 }
 
+/* ---------- Zengin metin editörü (contenteditable + toolbar) ---------- */
+.richtext-toolbar {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+
+.richtext-toolbar button {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font-size: 0.9rem;
+    font-family: var(--font-serif);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.richtext-toolbar button:hover {
+    background: var(--secondary);
+    border-color: var(--ring);
+}
+
+.richtext-toolbar button[data-cmd="bold"] {
+    font-weight: 700;
+}
+
+.richtext-toolbar button[data-cmd="italic"] {
+    font-style: italic;
+}
+
+.richtext-toolbar button[data-cmd="underline"] {
+    text-decoration: underline;
+}
+
+.richtext-editor {
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.6;
+    background: #fff;
+    color: var(--foreground);
+    min-height: 6rem;
+    overflow-y: auto;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.richtext-editor:focus {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px rgba(76, 25, 84, 0.12);
+}
+
+.richtext-editor p {
+    margin-bottom: 0.75em;
+}
+
 .admin-btn {
     display: inline-flex;
     align-items: center;

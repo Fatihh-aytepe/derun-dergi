@@ -13,16 +13,14 @@
 // kendi projenin bilgilerini buraya kopyalayacağız (bir sonraki adımda).
 // Şimdilik yer tutucu (placeholder) değerlerle bırakıyorum.
 // ==========================================================================
-
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyBYRzHXcXmAZRhxAbssY03DWS9Mr2U_qk0",
+  authDomain: "derun-magazine.firebaseapp.com",
+  projectId: "derun-magazine",
+  storageBucket: "derun-magazine.firebasestorage.app",
+  messagingSenderId: "241576670365",
+  appId: "1:241576670365:web:4be33ffb853d322c9b1074",
 };
-
 // Firebase SDK'ları (modüler / v10+) — HTML dosyalarında type="module" ile
 // bu dosyayı import eden diğer js dosyaları bu instance'ları kullanacak.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -50,13 +48,13 @@ const storage = getStorage(app);
 
 // ---------------------------------------------------------------------
 // App Check — brute force / bot trafiğine karşı ek katman.
-// reCAPTCHA v3 site anahtarını Firebase Console > App Check bölümünden
-// alıp buraya yapıştıracağız (Firebase kurulum adımında).
-// Site key eklenene kadar bu satırı yorumda bırakıyorum ki hata vermesin.
+// reCAPTCHA v3 site key'i Google reCAPTCHA admin panelinden alındı ve
+// Firebase Console > App Check bölümünde bu web app için kaydedildi
+// (secret key App Check ekranına, site key ise buraya girildi).
 // ---------------------------------------------------------------------
-// initializeAppCheck(app, {
-//   provider: new ReCaptchaV3Provider("YOUR_RECAPTCHA_V3_SITE_KEY"),
-//   isTokenAutoRefreshEnabled: true,
-// });
+initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider("6LeOvYQtAAAAAHL3sQYDyzleNyIFPupmzFBvoAWe"),
+  isTokenAutoRefreshEnabled: true,
+});
 
 export { app, db, auth, storage };

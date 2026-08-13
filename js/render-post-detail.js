@@ -2,7 +2,8 @@
 // DERUN — Tekil Yazı Sayfası (yazi.html?id=...)
 // ==========================================================================
 
-import { getSiteConfig, getPostById, escapeHTML, formatDate } from "./data.js";
+import { getSiteConfig, getPostById, escapeHTML, sanitizeRichText, applyContentFont, formatDate } from "./data.js";
+import { renderFooterContact } from "./footer-contact.js";
 
 const PLACEHOLDER_IMG = "images/hero-cover.png";
 
@@ -16,6 +17,7 @@ async function renderSiteConfig() {
     document.querySelectorAll("[data-site-title]").forEach((n) => (n.textContent = config.siteTitle));
     document.querySelectorAll("[data-site-tagline]").forEach((n) => (n.textContent = config.tagline));
     document.querySelectorAll("[data-site-about]").forEach((n) => (n.textContent = config.aboutText));
+    applyContentFont(config.contentFont);
 }
 
 function initMobileMenu() {
@@ -47,7 +49,7 @@ async function renderPost() {
     document.title = `${post.title || "Yazı"} — Derun`;
 
     wrap.innerHTML = `
-    <div class="hero__image-wrap" style="margin-bottom:2.5rem;">
+    <div class="hero__image-wrap" style="margin-bottom:3.5rem;">
       <img id="post-image" alt="" style="aspect-ratio:16/9;" />
     </div>
     <h1 style="font-family:var(--font-display); font-size:2rem; color:var(--primary); line-height:1.25;" id="post-title"></h1>
@@ -56,12 +58,12 @@ async function renderPost() {
       <span class="hero__meta-dot"></span>
       <span>${formatDate(post.createdAt)}</span>
     </div>
-    <p id="post-content" style="margin-top:2rem; font-size:1.15rem; line-height:1.85; color: rgba(45,45,45,0.85); white-space:pre-line;"></p>
+    <div id="post-content" style="margin-top:2rem; font-size:1.15rem; line-height:1.85; color: rgba(45,45,45,0.85); white-space:pre-line;"></div>
   `;
 
     wrap.querySelector("#post-image").src = post.coverImage || PLACEHOLDER_IMG;
     wrap.querySelector("#post-title").textContent = post.title || "";
-    wrap.querySelector("#post-content").textContent = post.content || post.excerpt || "";
+    wrap.querySelector("#post-content").innerHTML = sanitizeRichText(post.content || post.excerpt || "");
 
     const authorLink = wrap.querySelector("#post-author-link");
     authorLink.textContent = post.authorName || "";
@@ -74,4 +76,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
     renderSiteConfig();
     renderPost();
+    renderFooterContact();
 });

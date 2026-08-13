@@ -2,7 +2,8 @@
 // DERUN — Köşe Yazıları Izgara Görünümü (kose-yazilari.html)
 // ==========================================================================
 
-import { getSiteConfig, getAllPosts, escapeHTML, truncateText, formatDate } from "./data.js";
+import { getSiteConfig, getAllPosts, escapeHTML, truncateText, stripHTML, formatDate } from "./data.js";
+import { renderFooterContact } from "./footer-contact.js";
 
 const PLACEHOLDER_IMG = "images/hero-cover.png";
 
@@ -54,7 +55,7 @@ async function renderGrid() {
         const node = el(postCardHTML(post));
         node.querySelector(".post-card__author").textContent = post.authorName || "";
         node.querySelector(".post-card__title").textContent = post.title || "";
-        node.querySelector(".post-card__excerpt").textContent = truncateText(post.excerpt || post.content || "", 130);
+        node.querySelector(".post-card__excerpt").textContent = truncateText(post.excerpt || stripHTML(post.content) || "", 130);
         grid.appendChild(node);
     });
 }
@@ -73,4 +74,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
     renderSiteConfig();
     renderGrid();
+    renderFooterContact();
 });

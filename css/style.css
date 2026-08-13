@@ -3,12 +3,12 @@
    v0 tasarımındaki renk/tipografi tokenlerinin saf CSS karşılığı.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --background: #fdfcf5;
+  --background: #fbf7ef;
   --foreground: #2d2d2d;
-  --card: #fdfcf5;
+  --card: #fffdf9;
   --card-foreground: #2d2d2d;
   --primary: #4c1954;
   --primary-foreground: #fdfcf5;
@@ -31,6 +31,10 @@
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-display: 'Cinzel Decorative', serif;
+  /* Yazı/hakkımızda okuma sayfalarındaki içerik fontu — admin panelinden
+     seçilebilir (Site Ayarları), js/data.js'teki applyContentFont() bu
+     değişkeni JS ile günceller. Varsayılan: Lora. */
+  --font-content: 'Lora', Georgia, serif;
 
   --max-width: 72rem; /* 1152px, v0'daki max-w-6xl karşılığı */
   --shadow-card: 0 18px 40px -22px rgba(76, 25, 84, 0.55);
@@ -59,6 +63,27 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Tarayıcılar form elemanlarına (input/textarea/select/button) ve
+   contenteditable alanlara sayfa fontunu OTOMATİK miras bırakmaz — kendi
+   varsayılan sistem fontlarını (çoğunlukla Times New Roman) kullanırlar.
+   Bu yüzden site genelinde yazı tipinin tutarlı görünmesi için açıkça
+   miras alınmasını (inherit) zorunlu kılıyoruz. */
+input,
+textarea,
+select,
+button,
+[contenteditable] {
+  font-family: inherit;
+}
+
+/* Yazı/hakkımızda/yazar sayfalarında JS ile dinamik basılan içerik
+   blokları — kuşku bırakmamak için site fontunu burada da açıkça belirtiyoruz. */
+#post-content,
+#last-post-content,
+[data-about-content] {
+  font-family: var(--font-content);
 }
 
 img {
@@ -141,7 +166,7 @@ ul {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid rgba(229, 220, 230, 0.6);
-  background: rgba(253, 252, 245, 0.85);
+  background: rgba(251, 247, 239, 0.85);
   backdrop-filter: blur(10px);
 }
 
@@ -786,6 +811,53 @@ ul {
 .issue-card__date {
   font-size: 0.875rem;
   color: var(--muted-foreground);
+}
+
+/* ---------- Yazı detay içeriği (zengin metin) ---------- */
+#post-content {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+#post-content p {
+  margin-bottom: 1.25em;
+}
+
+#post-content p:last-child {
+  margin-bottom: 0;
+}
+
+#post-content b,
+#post-content strong {
+  color: var(--primary);
+}
+
+/* ---------- Footer: iletişim ---------- */
+.site-footer__contact {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.site-footer__contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  color: rgba(45, 45, 45, 0.75);
+  transition: color 0.3s ease;
+}
+
+a.site-footer__contact-row:hover {
+  color: var(--primary);
+}
+
+.site-footer__contact-icon {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--primary);
 }
 
 /* ---------- Footer ---------- */

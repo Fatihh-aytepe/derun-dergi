@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git mv *)",
+      "Bash(firebase --version)",
+      "Bash(firebase login:list)"
+    ]
+  }
+}

@@ -33,8 +33,8 @@
 
         <main class="admin-main">
             <h1>Site Ayarları</h1>
-            <p class="admin-main__subtitle">Sitenin başlığı, sloganı ve "Hakkımızda" metni buradan yönetilir.
-                Değişiklikler tüm sayfalara anında yansır.</p>
+            <p class="admin-main__subtitle">Sitenin başlığı, sloganı, sayfa içerikleri ve iletişim bilgileri buradan
+                yönetilir. Değişiklikler tüm sayfalara anında yansır.</p>
 
             <div class="admin-card">
                 <form id="config-form">
@@ -49,9 +49,32 @@
                     </div>
 
                     <div class="admin-field">
-                        <label for="config-about">Hakkımızda Metni</label>
+                        <label for="config-content-font">Yazı İçeriği Fontu</label>
+                        <select id="config-content-font">
+                            <option value="lora">Lora</option>
+                            <option value="merriweather">Merriweather</option>
+                            <option value="playfair-source">Playfair Display + Source Serif 4</option>
+                            <option value="sans-inter">Sans-serif (Inter)</option>
+                        </select>
+                        <small>Yazı, yazar ve hakkımızda okuma sayfalarındaki içerik metninin fontu.</small>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="config-about">Ana Sayfa Açıklama Metni</label>
                         <textarea id="config-about" maxlength="1000" style="min-height: 10rem;"></textarea>
-                        <small>Sayfa altındaki footer bölümünde görünür.</small>
+                        <small>Ana sayfada sloganın altında, footer bölümünde görünür.</small>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="config-about-page">Hakkımızda Sayfası İçeriği</label>
+                        <div class="richtext-toolbar" id="config-about-page-toolbar">
+                            <button type="button" data-cmd="bold" title="Kalın">B</button>
+                            <button type="button" data-cmd="italic" title="İtalik">I</button>
+                            <button type="button" data-cmd="underline" title="Altı Çizili">U</button>
+                        </div>
+                        <div id="config-about-page" class="richtext-editor" contenteditable="true"
+                            style="min-height: 12rem;"></div>
+                        <small>"Hakkımızda" sayfasında (hakkimizda.html) gösterilir.</small>
                     </div>
 
                     <button type="submit" class="admin-btn" id="config-submit-btn" style="margin-top: 1.5rem;">Ayarları
@@ -60,9 +83,46 @@
                     <div class="admin-alert" id="form-alert"></div>
                 </form>
             </div>
+
+            <div class="admin-card">
+                <h2>İletişim Bilgileri (Footer)</h2>
+                <form id="contact-form">
+                    <div class="admin-field">
+                        <label for="contact-phone">Telefon</label>
+                        <input type="text" id="contact-phone" maxlength="60" placeholder="+90 5xx xxx xx xx" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="contact-address">Adres</label>
+                        <input type="text" id="contact-address" maxlength="200" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="contact-email">E-posta</label>
+                        <input type="email" id="contact-email" maxlength="120" />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="contact-instagram">Instagram (tam URL)</label>
+                        <input type="url" id="contact-instagram" maxlength="200"
+                            placeholder="https://instagram.com/..." />
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="contact-youtube">YouTube (tam URL)</label>
+                        <input type="url" id="contact-youtube" maxlength="200" placeholder="https://youtube.com/..." />
+                    </div>
+
+                    <button type="submit" class="admin-btn" id="contact-submit-btn" style="margin-top: 1.5rem;">İletişim
+                        Bilgilerini Kaydet</button>
+
+                    <div class="admin-alert" id="contact-alert"></div>
+                </form>
+            </div>
         </main>
     </div>
 
+    <script src="../js/dompurify.min.js"></script>
     <script type="module" src="../js/admin/init-site-config.js"></script>
 </body>
 

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dergi Arşivi — Derun</title>
+    <meta name="description" content="DERUN dergisinin tüm geçmiş sayıları." />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-header__logo">
+                <span class="site-header__logo-main" data-site-title>Derun</span>
+                <span class="site-header__logo-tagline" data-site-tagline>Eskimeyen Fikirlerin Yeni Cümleleri</span>
+            </a>
+            <div class="site-header__nav-row">
+                <nav class="site-nav">
+                    <a href="index.html">Anasayfa</a>
+                    <a href="kose-yazilari.html">Köşe Yazıları</a>
+                    <a href="yazarlar.html">Yazarlar</a>
+                    <a href="dergi-arsivi.html" aria-current="page">Dergi Arşivi</a>
+                    <a href="hakkimizda.html">Hakkımızda</a>
+                </nav>
+                <button type="button" class="site-header__menu-btn" data-menu-toggle aria-label="Menüyü aç/kapat"
+                    aria-expanded="false">☰</button>
+            </div>
+            <nav class="site-nav--mobile" data-mobile-nav>
+                <a href="index.html">Anasayfa</a>
+                <a href="kose-yazilari.html">Köşe Yazıları</a>
+                <a href="yazarlar.html">Yazarlar</a>
+                <a href="dergi-arsivi.html">Dergi Arşivi</a>
+                <a href="hakkimizda.html">Hakkımızda</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="archive-section container">
+            <div class="section-heading">
+                <span class="section-heading__eyebrow">Geçmiş Sayılar</span>
+                <h1 class="section-heading__title">Dergi Arşivi</h1>
+                <span class="section-heading__rule"></span>
+            </div>
+
+            <div class="archive-grid" data-archive-grid>
+                <div class="skeleton" style="height:260px;"></div>
+                <div class="skeleton" style="height:260px;"></div>
+                <div class="skeleton" style="height:260px;"></div>
+                <div class="skeleton" style="height:260px;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div>
+                <span class="site-footer__brand-name" data-site-title>Derun</span>
+                <span class="site-footer__brand-tagline" data-site-tagline>Eskimeyen Fikirlerin Yeni Cümleleri</span>
+                <p class="site-footer__about" data-site-about>Edebiyat, düşünce ve sanatın buluştuğu bağımsız dijital
+                    dergi.</p>
+            </div>
+            <div>
+                <h3>Bağlantılar</h3>
+                <div class="site-footer__links">
+                    <a href="index.html">Anasayfa</a>
+                    <a href="kose-yazilari.html">Köşe Yazıları</a>
+                    <a href="yazarlar.html">Yazarlar</a>
+                    <a href="dergi-arsivi.html">Dergi Arşivi</a>
+                </div>
+            </div>
+            <div>
+                <h3>İletişim</h3>
+                <div data-footer-contact></div>
+            </div>
+        </div>
+        <div class="site-footer__bottom container">
+            © <span id="footer-year"></span> <span data-site-title>Derun</span> Dergi — Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <script src="js/footer-year.js"></script>
+    <script type="module" src="js/render-issues-grid.js"></script>
+</body>
+
+</html>

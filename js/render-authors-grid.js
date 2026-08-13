@@ -6,7 +6,8 @@
 // gidip son yazı büyük gösterilir, sağ sidebar'da diğer yazıları listelenir.
 // ==========================================================================
 
-import { getSiteConfig, getAllAuthors, getPostsByAuthor, escapeHTML, truncateText } from "./data.js";
+import { getSiteConfig, getAllAuthors, getPostsByAuthor, escapeHTML, truncateText, stripHTML } from "./data.js";
+import { renderFooterContact } from "./footer-contact.js";
 
 const PLACEHOLDER_IMG = "images/author-1.png";
 
@@ -69,7 +70,7 @@ async function renderGrid() {
             if (last) {
                 node.querySelector(".author-card__last-title").textContent = last.title || "";
                 node.querySelector(".author-card__excerpt").textContent = truncateText(
-                    last.excerpt || last.content || "",
+                    last.excerpt || stripHTML(last.content) || "",
                     90
                 );
             } else {
@@ -93,4 +94,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
     renderSiteConfig();
     renderGrid();
+    renderFooterContact();
 });

@@ -1,0 +1,172 @@
+rules_version = '2';
+
+// ==========================================================================
+// DERUN — Firestore Güvenlik Kuralları
+// ==========================================================================
+// Model: site herkese açık okunur (statik dergi sitesi), yazma işlemleri
+// sadece Firebase Authentication ile giriş yapmış kullanıcılara açıktır.
+// Bu projede herkese açık kayıt (sign-up) ekranı YOK — admin hesapları
+// yalnızca Firebase Console > Authentication bölümünden elle oluşturulur.
+// Bu yüzden "auth != null" == "admin" kabul edilebilir bir modeldir.
+//
+// Ayrıca her koleksiyon için yazılan alanların, admin panelindeki (js/admin/*)
+// whitelist ile birebir eşleşmesi zorunlu kılınır — client tarafında
+// tanımlanmayan/istenmeyen bir alan sunucu tarafında da reddedilir.
+// ==========================================================================
+
+function isSignedIn() {
+  return request.auth != null;
+}
+
+function isNonEmptyString(v) {
+  return v is string && v.size() > 0 && v.size() <= 5000;
+}
+
+function isOptionalString(v) {
+  return v is string && v.size() <= 5000;
+}
+
+// Zengin metin (bold/italic/underline) HTML içeriği için: boş olamaz,
+// etiketler yer kapladığından düz metne göre daha yüksek limit.
+function isNonEmptyRichText(v) {
+  return v is string && v.size() > 0 && v.size() <= 20000;
+}
+
+// Hakkımızda sayfası içeriği gibi opsiyonel uzun HTML alanları için.
+function isOptionalRichText(v) {
+  return v is string && v.size() <= 20000;
+}
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------
+    // authors
+    // ------------------------------------------------------------------
+    match /authors/{authorId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && isNonEmptyString(request.resource.data.name)
+        && isOptionalString(request.resource.data.role)
+        && isOptionalString(request.resource.data.bio)
+        && isOptionalString(request.resource.data.avatar)
+        && request.resource.data.keys().hasOnly(["name", "role", "bio", "avatar"]);
+
+      allow update: if isSignedIn()
+        && isNonEmptyString(request.resource.data.name)
+        && isOptionalString(request.resource.data.role)
+        && isOptionalString(request.resource.data.bio)
+        && isOptionalString(request.resource.data.avatar)
+        && request.resource.data.keys().hasOnly(["name", "role", "bio", "avatar"]);
+
+      allow delete: if isSignedIn();
+    }
+
+    // ------------------------------------------------------------------
+    // posts (köşe yazıları)
+    // ------------------------------------------------------------------
+    match /posts/{postId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && isNonEmptyString(request.resource.data.title)
+        && isOptionalString(request.resource.data.excerpt)
+        && isNonEmptyRichText(request.resource.data.content)
+        && isNonEmptyString(request.resource.data.authorId)
+        && isOptionalString(request.resource.data.authorName)
+        && isOptionalString(request.resource.data.authorAvatar)
+        && isOptionalString(request.resource.data.coverImage)
+        && request.resource.data.isFeatured is bool
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(
+             ["title", "excerpt", "content", "authorId", "authorName",
+              "authorAvatar", "coverImage", "isFeatured", "createdAt"]
+           );
+
+      // Güncellemede createdAt değiştirilemez; coverImage tek başına da
+      // güncellenebildiği için (görsel yükleme sonrası) alan seti update'te
+      // create'ten farklı davranır: sadece whitelist + createdAt sabit kalmalı.
+      allow update: if isSignedIn()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && isNonEmptyString(request.resource.data.title)
+        && isNonEmptyRichText(request.resource.data.content)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             ["title", "excerpt", "content", "authorId", "authorName",
+              "authorAvatar", "coverImage", "isFeatured"]
+           );
+
+      allow delete: if isSignedIn();
+    }
+
+    // ------------------------------------------------------------------
+    // issues (dergi arşivi)
+    // ------------------------------------------------------------------
+    match /issues/{issueId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && isNonEmptyString(request.resource.data.issueTitle)
+        && request.resource.data.fliphtmlUrl.matches('^https?://.+')
+        && isOptionalString(request.resource.data.coverImageUrl)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(
+             ["issueTitle", "fliphtmlUrl", "coverImageUrl", "createdAt"]
+           );
+
+      allow update: if isSignedIn()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             ["issueTitle", "fliphtmlUrl", "coverImageUrl"]
+           );
+
+      allow delete: if isSignedIn();
+    }
+
+    // ------------------------------------------------------------------
+    // siteConfig/main (tek doküman)
+    // ------------------------------------------------------------------
+    match /siteConfig/{docId} {
+      allow read: if true;
+
+      // ÖNEMLİ: admin panelinde bu doküman iki AYRI formdan merge:true ile
+      // yazılıyor (genel ayarlar formu: siteTitle/tagline/aboutText/
+      // aboutPageContent — iletişim formu: contactPhone/contactAddress/
+      // contactEmail/contactInstagram/contactYoutube). Bir form ilk kez
+      // kaydedildiğinde, diğer formun alanları dokümanda HENÜZ hiç yok
+      // olabilir. request.resource.data.xxx ile doğrudan erişmek, alan
+      // hiç yoksa rule'un HATA VERİP reddetmesine ("Missing or
+      // insufficient permissions") yol açar — bu yüzden tüm opsiyonel
+      // alanlar .get(key, varsayılan) ile güvenli okunur.
+      allow write: if isSignedIn()
+        && docId == "main"
+        && isNonEmptyString(request.resource.data.get('siteTitle', ''))
+        && isOptionalString(request.resource.data.get('tagline', ''))
+        // aboutText = "Ana Sayfa Açıklama Metni" (admin panelindeki eski
+        // "Hakkımızda" alanı, sadece etiketi değişti, alan adı aynı kaldı).
+        && isOptionalString(request.resource.data.get('aboutText', ''))
+        // aboutPageContent = ayrı "Hakkımızda" sayfasının zengin metin içeriği.
+        && isOptionalRichText(request.resource.data.get('aboutPageContent', ''))
+        // contentFont = okuma sayfalarındaki içerik fontu; sadece admin
+        // panelindeki 4 seçenekten biri olabilir, rastgele metin yazılamaz.
+        && request.resource.data.get('contentFont', 'lora')
+             in ['lora', 'merriweather', 'playfair-source', 'sans-inter']
+        // İletişim bilgileri (footer).
+        && isOptionalString(request.resource.data.get('contactPhone', ''))
+        && isOptionalString(request.resource.data.get('contactAddress', ''))
+        && isOptionalString(request.resource.data.get('contactEmail', ''))
+        && isOptionalString(request.resource.data.get('contactInstagram', ''))
+        && isOptionalString(request.resource.data.get('contactYoutube', ''))
+        && request.resource.data.keys().hasOnly([
+             "siteTitle", "tagline", "aboutText", "aboutPageContent", "contentFont",
+             "contactPhone", "contactAddress", "contactEmail",
+             "contactInstagram", "contactYoutube"
+           ]);
+    }
+
+    // Tanımlanmayan her yol: varsayılan olarak kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

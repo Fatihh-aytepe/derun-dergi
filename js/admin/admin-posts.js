@@ -29,7 +29,8 @@ import {
     getDownloadURL,
     deleteObject,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
-import { escapeHTML, formatDate, truncateText } from "../data.js";
+import { escapeHTML, formatDate, truncateText, sanitizeRichText, stripHTML } from "../data.js";
+import { wireRichTextToolbar } from "./richtext-toolbar.js";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -43,6 +44,9 @@ const cancelEditBtn = document.getElementById("cancel-edit-btn");
 const formTitle = document.getElementById("form-title");
 const imageInput = document.getElementById("post-image");
 const imagePreview = document.getElementById("image-preview");
+const contentEditor = document.getElementById("post-content-editor");
+
+wireRichTextToolbar(document.getElementById("post-content-toolbar"), contentEditor);
 
 let editingPostId = null;
 let existingImageUrl = "";
@@ -59,6 +63,7 @@ function clearAlert() {
 
 function resetForm() {
     form.reset();
+    contentEditor.innerHTML = "";
     editingPostId = null;
     existingImageUrl = "";
     imagePreview.style.display = "none";
@@ -176,7 +181,7 @@ function startEdit(post) {
     existingImageUrl = post.coverImage || "";
     document.getElementById("post-title-input").value = post.title || "";
     document.getElementById("post-excerpt").value = post.excerpt || "";
-    document.getElementById("post-content").value = post.content || "";
+    contentEditor.innerHTML = sanitizeRichText(post.content || "");
     authorSelect.value = post.authorId || "";
     document.getElementById("post-featured").checked = !!post.isFeatured;
 
@@ -224,12 +229,12 @@ form.addEventListener("submit", async (e) => {
 
     const title = document.getElementById("post-title-input").value.trim();
     const excerpt = document.getElementById("post-excerpt").value.trim();
-    const content = document.getElementById("post-content").value.trim();
+    const content = sanitizeRichText(contentEditor.innerHTML.trim());
     const authorId = authorSelect.value;
     const isFeatured = document.getElementById("post-featured").checked;
     const file = imageInput.files[0];
 
-    if (!title || !authorId || !content) {
+    if (!title || !authorId || !stripHTML(content)) {
         showAlert("Başlık, yazar ve içerik alanları zorunludur.");
         return;
     }

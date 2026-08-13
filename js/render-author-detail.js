@@ -5,7 +5,16 @@
 // diğer tüm yazıları (tarih + başlık) listelenir.
 // ==========================================================================
 
-import { getSiteConfig, getAuthorById, getPostsByAuthor, escapeHTML, formatDate } from "./data.js";
+import {
+    getSiteConfig,
+    getAuthorById,
+    getPostsByAuthor,
+    escapeHTML,
+    sanitizeRichText,
+    applyContentFont,
+    formatDate,
+} from "./data.js";
+import { renderFooterContact } from "./footer-contact.js";
 
 const PLACEHOLDER_IMG = "images/author-1.png";
 
@@ -19,6 +28,7 @@ async function renderSiteConfig() {
     document.querySelectorAll("[data-site-title]").forEach((n) => (n.textContent = config.siteTitle));
     document.querySelectorAll("[data-site-tagline]").forEach((n) => (n.textContent = config.tagline));
     document.querySelectorAll("[data-site-about]").forEach((n) => (n.textContent = config.aboutText));
+    applyContentFont(config.contentFont);
 }
 
 function initMobileMenu() {
@@ -83,10 +93,10 @@ async function renderAuthorDetail() {
       <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.25em; color:rgba(76,25,84,0.6);">Son Yazı</span>
       <h2 style="font-family:var(--font-display); font-size:1.6rem; color:var(--primary); margin-top:0.75rem; line-height:1.3;" id="last-post-title"></h2>
       <p style="font-size:0.85rem; color:var(--muted-foreground); margin-top:0.5rem;">${formatDate(lastPost.createdAt)}</p>
-      <p style="margin-top:1.25rem; font-size:1.05rem; line-height:1.75; color: rgba(45,45,45,0.8); white-space:pre-line;" id="last-post-content"></p>
+      <div style="margin-top:1.25rem; font-size:1.05rem; line-height:1.75; color: rgba(45,45,45,0.8); white-space:pre-line;" id="last-post-content"></div>
     `;
         articleEl.querySelector("#last-post-title").textContent = lastPost.title || "";
-        articleEl.querySelector("#last-post-content").textContent = lastPost.content || lastPost.excerpt || "";
+        articleEl.querySelector("#last-post-content").innerHTML = sanitizeRichText(lastPost.content || lastPost.excerpt || "");
     } else {
         articleEl.innerHTML = `<p class="empty-state">Bu yazarın henüz yazısı yok.</p>`;
     }
@@ -118,4 +128,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
     renderSiteConfig();
     renderAuthorDetail();
+    renderFooterContact();
 });

@@ -39,6 +39,50 @@ export function escapeHTML(value) {
 }
 
 /**
+ * Zengin metin (bold/italic/underline) alanlarında izin verilen etiketler.
+ * Admin panelinde kaydetmeden önce ve okuma sayfalarında basmadan önce
+ * bu allowlist ile DOMPurify.sanitize() çağrılır — projedeki tek doğruluk
+ * kaynağı budur.
+ */
+export const RICH_TEXT_ALLOWED_TAGS = ["b", "strong", "i", "em", "u", "br", "p"];
+
+/**
+ * HTML içeren zengin metni (yazı içeriği, hakkımızda sayfası) güvenli
+ * innerHTML kullanımı için sanitize eder. DOMPurify sayfaya <script> ile
+ * (global window.DOMPurify) yüklenmiş olmalıdır — yüklenmemişse güvenlik
+ * için boş string döner (fail closed), asla ham HTML'i geri vermez.
+ * @param {unknown} html
+ * @returns {string}
+ */
+export function sanitizeRichText(html) {
+  if (!html) return "";
+  if (typeof window === "undefined" || typeof window.DOMPurify === "undefined") {
+    console.error("[data.js] DOMPurify yüklenmedi — güvenlik için içerik boş döndürüldü.");
+    return "";
+  }
+  return window.DOMPurify.sanitize(String(html), {
+    ALLOWED_TAGS: RICH_TEXT_ALLOWED_TAGS,
+    ALLOWED_ATTR: [],
+  });
+}
+
+/**
+ * Zengin metin HTML'inden düz metin çıkarır (kart önizlemelerinde
+ * truncateText ile birlikte kullanmak için) — etiketleri boşlukla değiştirir,
+ * sonuç her zaman .textContent üzerinden basılır, bu yüzden burada ek bir
+ * sanitize adımına gerek yoktur.
+ * @param {unknown} html
+ * @returns {string}
+ */
+export function stripHTML(html) {
+  if (!html) return "";
+  return String(html)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
  * Bir metni belirli karakter uzunluğunda güvenli şekilde kısaltır
  * (kelime ortasından kesmemeye çalışır).
  * @param {string} text
@@ -72,7 +116,43 @@ const DEFAULT_SITE_CONFIG = {
   siteTitle: "Derun",
   tagline: "Eskimeyen Fikirlerin Yeni Cümleleri",
   aboutText: "Edebiyat, düşünce ve sanatın buluştuğu bağımsız dijital dergi.",
+  aboutPageContent: "",
+  contactPhone: "",
+  contactAddress: "",
+  contactEmail: "",
+  contactInstagram: "",
+  contactYoutube: "",
+  contentFont: "lora",
 };
+
+// --------------------------------------------------------------------
+// İÇERİK FONTU (yazı/hakkımızda okuma sayfaları) — admin panelinden
+// seçilebilir, siteConfig/main.contentFont alanında saklanır.
+// --------------------------------------------------------------------
+export const CONTENT_FONT_OPTIONS = [
+  { value: "lora", label: "Lora", family: "'Lora', Georgia, serif" },
+  { value: "merriweather", label: "Merriweather", family: "'Merriweather', Georgia, serif" },
+  {
+    value: "playfair-source",
+    label: "Playfair Display + Source Serif 4",
+    family: "'Source Serif 4', Georgia, serif",
+  },
+  {
+    value: "sans-inter",
+    label: "Sans-serif (Inter)",
+    family: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+  },
+];
+
+/**
+ * Seçili içerik fontunu <html> köküne CSS değişkeni olarak uygular.
+ * Bilinmeyen/boş bir değer gelirse ilk seçeneğe (Lora) düşer.
+ * @param {string} fontKey
+ */
+export function applyContentFont(fontKey) {
+  const option = CONTENT_FONT_OPTIONS.find((o) => o.value === fontKey) || CONTENT_FONT_OPTIONS[0];
+  document.documentElement.style.setProperty("--font-content", option.family);
+}
 
 export async function getSiteConfig() {
   try {

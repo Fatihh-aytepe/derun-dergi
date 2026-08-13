@@ -13,9 +13,11 @@ import {
     getAllIssues,
     escapeHTML,
     truncateText,
+    stripHTML,
     formatDate,
 } from "./data.js";
 import { initCarousel } from "./carousel.js";
+import { renderFooterContact } from "./footer-contact.js";
 
 const PLACEHOLDER_IMG = "images/hero-cover.png";
 
@@ -82,7 +84,7 @@ async function renderHero() {
   `;
 
     container.querySelector(".hero__title").textContent = post.title || "";
-    container.querySelector(".hero__excerpt").textContent = truncateText(post.excerpt || post.content || "", 220);
+    container.querySelector(".hero__excerpt").textContent = truncateText(post.excerpt || stripHTML(post.content) || "", 220);
     container.querySelector(".hero__meta-author").textContent = post.authorName || "";
     const img = container.querySelector(".hero__image");
     img.src = post.coverImage || PLACEHOLDER_IMG;
@@ -128,7 +130,7 @@ async function renderPostsCarousel() {
         const node = el(postSlideHTML(post));
         node.querySelector(".post-card__author").textContent = post.authorName || "";
         node.querySelector(".post-card__title").textContent = post.title || "";
-        node.querySelector(".post-card__excerpt").textContent = truncateText(post.excerpt || post.content || "", 130);
+        node.querySelector(".post-card__excerpt").textContent = truncateText(post.excerpt || stripHTML(post.content) || "", 130);
         track.appendChild(node);
     });
 
@@ -234,4 +236,5 @@ document.addEventListener("DOMContentLoaded", () => {
     renderPostsCarousel();
     renderAuthorsCarousel();
     renderArchive();
+    renderFooterContact();
 });
