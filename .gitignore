@@ -1,0 +1,38 @@
+# ==========================================================================
+# DERUN — .gitignore
+# ==========================================================================
+
+# ---------- İşletim sistemi dosyaları ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Editör ayarları ----------
+.vscode/*
+!.vscode/extensions.json
+
+# ---------- Firebase CLI (Hosting deploy adımında oluşacak) ----------
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+.runtimeconfig.json
+
+# ---------- Node / npm (ileride Firebase Functions eklenirse) ----------
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# ---------- Ortam değişkenleri / gizli bilgiler ----------
+# firebase-config.js'teki değerler zaten "gizli" değildir (Firebase'in
+# tasarımı böyledir, gerçek güvenlik Firestore/Storage rules'tadır) ama
+# ileride farklı bir .env dosyası kullanırsak diye kural olarak duruyor.
+.env
+.env.local
+.env.*.local
+
+# ---------- Geçici / yedek dosyalar ----------
+*.log
+*.tmp
+*.bak
+*~
