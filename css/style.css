@@ -253,15 +253,11 @@ ul {
 }
 
 .site-nav--mobile {
-  margin-top: 1.25rem;
-  margin-inline: -1.5rem;
-  width: calc(100% + 3rem);
+  margin-top: 1rem;
+  width: 100%;
   flex-direction: column;
-  gap: 0;
+  gap: 0.25rem;
   display: none;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  box-shadow: 0 16px 28px -20px rgba(76, 25, 84, 0.45);
 }
 
 .site-nav--mobile.is-open {
@@ -271,19 +267,7 @@ ul {
 .site-nav--mobile a {
   width: 100%;
   text-align: center;
-  padding: 1.05rem 1.5rem;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(45, 45, 45, 0.8);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.site-nav--mobile a:hover,
-.site-nav--mobile a[aria-current="page"] {
-  background: var(--secondary);
-  color: var(--primary);
+  border-radius: 0.5rem;
 }
 
 @media (max-width: 767px) {
@@ -461,6 +445,14 @@ ul {
 
 .hero__image-wrap:hover img {
   transform: scale(1.05);
+}
+
+/* Mobilde anasayfadaki kapak görselini gizle — yazı görseli sadece
+   yazının kendi sayfasına (yazi.html) tıklanınca görünsün. */
+@media (max-width: 767px) {
+  .hero__image-col {
+    display: none;
+  }
 }
 
 @media (min-width: 768px) {
