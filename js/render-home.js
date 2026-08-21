@@ -76,9 +76,7 @@ async function renderHero() {
         </a>
       </div>
       <div class="hero__image-col">
-        <div class="hero__image-wrap">
-          <img class="hero__image" alt="" />
-        </div>
+        <div class="hero__image-wrap"></div>
       </div>
     </div>
   `;
@@ -86,9 +84,25 @@ async function renderHero() {
     container.querySelector(".hero__title").textContent = post.title || "";
     container.querySelector(".hero__excerpt").textContent = truncateText(post.excerpt || stripHTML(post.content) || "", 220);
     container.querySelector(".hero__meta-author").textContent = post.authorName || "";
-    const img = container.querySelector(".hero__image");
-    img.src = post.coverImage || PLACEHOLDER_IMG;
-    img.alt = `Kapak yazısı görseli: ${post.title || ""}`;
+
+    // Kapak görseli varsa çerçeve içinde (object-fit: contain) göster; yoksa
+    // görselsiz bir görsel arıyormuş gibi davranmak yerine, yazının baş
+    // harfini büyük bir baskı harfi (drop cap) olarak süsleme amaçlı kullan.
+    const wrap = container.querySelector(".hero__image-wrap");
+    if (post.coverImage) {
+        const img = document.createElement("img");
+        img.className = "hero__image";
+        img.src = post.coverImage;
+        img.alt = `Kapak yazısı görseli: ${post.title || ""}`;
+        wrap.appendChild(img);
+    } else {
+        const initial = (post.title || "Derun").trim().charAt(0).toLocaleUpperCase("tr");
+        const fallback = document.createElement("div");
+        fallback.className = "hero__image-fallback";
+        fallback.innerHTML = `<span></span>`;
+        fallback.querySelector("span").textContent = initial;
+        wrap.appendChild(fallback);
+    }
 }
 
 // --------------------------------------------------------------------
