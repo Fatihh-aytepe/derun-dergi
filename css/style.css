@@ -314,7 +314,13 @@ ul {
 
 /* ---------- Hero / Kapak Yazısı ---------- */
 .hero {
-  padding: 3.5rem 0 5rem;
+  padding: 2.5rem 0 3rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 3.5rem 0 5rem;
+  }
 }
 
 .hero__grid {
@@ -409,6 +415,20 @@ ul {
   }
   .hero__image-col {
     order: 2;
+  }
+}
+
+/* ---------- Yazarlar bölümü (anasayfa) ---------- */
+.section-authors {
+  background: rgba(244, 238, 245, 0.4);
+  padding: 3rem 0;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .section-authors {
+    padding: 5rem 0;
+    margin-top: 5rem;
   }
 }
 
@@ -601,8 +621,11 @@ ul {
 
 .carousel__dots {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  max-width: 12rem;
 }
 
 .carousel__dot {
@@ -636,7 +659,13 @@ ul {
 
 /* ---------- Grid görünüm (kose-yazilari.html / yazarlar.html) ---------- */
 .grid-section {
-  padding: 3.5rem 0;
+  padding: 2.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .grid-section {
+    padding: 3.5rem 0;
+  }
 }
 
 .posts-grid {
@@ -729,7 +758,13 @@ ul {
 
 /* ---------- Dergi Arşivi ---------- */
 .archive-section {
-  padding: 3.5rem 0;
+  padding: 2.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .archive-section {
+    padding: 3.5rem 0;
+  }
 }
 
 .archive-grid {
@@ -737,6 +772,14 @@ ul {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+}
+
+@media (max-width: 380px) {
+  .archive-grid {
+    grid-template-columns: 1fr;
+    max-width: 15rem;
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 768px) {
@@ -867,12 +910,20 @@ a.site-footer__contact-row:hover {
 }
 
 .site-footer__inner {
-  padding: 4rem 0;
+  padding: 2.75rem 0;
   display: grid;
-  gap: 3rem;
+  gap: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    padding: 4rem 0;
+    gap: 3rem;
+  }
 }
 
 .site-footer__brand-name {
+  display: block;
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
@@ -882,6 +933,7 @@ a.site-footer__contact-row:hover {
 }
 
 .site-footer__brand-tagline {
+  display: block;
   margin-top: 0.5rem;
   font-size: 0.65rem;
   text-transform: uppercase;
