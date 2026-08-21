@@ -253,11 +253,15 @@ ul {
 }
 
 .site-nav--mobile {
-  margin-top: 1rem;
-  width: 100%;
+  margin-top: 1.25rem;
+  margin-inline: -1.5rem;
+  width: calc(100% + 3rem);
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
   display: none;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 16px 28px -20px rgba(76, 25, 84, 0.45);
 }
 
 .site-nav--mobile.is-open {
@@ -267,7 +271,19 @@ ul {
 .site-nav--mobile a {
   width: 100%;
   text-align: center;
-  border-radius: 0.5rem;
+  padding: 1.05rem 1.5rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(45, 45, 45, 0.8);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.site-nav--mobile a:hover,
+.site-nav--mobile a[aria-current="page"] {
+  background: var(--secondary);
+  color: var(--primary);
 }
 
 @media (max-width: 767px) {
@@ -376,6 +392,10 @@ ul {
 
 .hero__text-col {
   text-align: center;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
 }
 
 .hero__meta-author {
@@ -401,21 +421,16 @@ ul {
 
 .hero__image-wrap {
   aspect-ratio: 4 / 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border-radius: 0.2rem;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-hero);
-  background: linear-gradient(150deg, var(--primary) 0%, #2f0f38 100%);
-  padding: 1.5rem;
 }
 
 .hero__image-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   transition: transform 0.7s ease;
 }
 
@@ -425,8 +440,7 @@ ul {
   justify-content: center;
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(253, 252, 245, 0.25);
-  border-radius: 0.1rem;
+  background: var(--secondary);
 }
 
 .hero__image-fallback span {
@@ -434,8 +448,8 @@ ul {
   font-size: 3.5rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--primary-foreground);
-  opacity: 0.92;
+  color: var(--primary);
+  opacity: 0.85;
   text-transform: uppercase;
 }
 
@@ -469,6 +483,7 @@ ul {
   .hero__text-col {
     order: 1;
     text-align: left;
+    padding: 3rem 3rem;
   }
   .hero__image-col {
     order: 2;
@@ -967,7 +982,7 @@ a.site-footer__contact-row:hover {
 }
 
 .site-footer__inner {
-  padding: 2.75rem 0;
+  padding: 2.75rem 0 2.75rem 1.25rem;
   display: grid;
   gap: 2.25rem;
 }
